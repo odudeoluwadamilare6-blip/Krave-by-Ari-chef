@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Krave by Ari — Luxury Patisserie & Cuisine</title>
+  <meta name="description" content="Secure checkout with express same-day delivery across town. Review your sweet selections and complete your order." />
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧁</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mobile-app-body">
+
+  <!-- App Container (Matching Reference Mobile/Desktop Canvas) -->
+  <div class="app-screen-container">
+    
+    <!-- Top Navigation Row -->
+    <header class="screen-header-row">
+      <a href="cart.html" class="screen-circle-btn" aria-label="Go back to Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+
+      <div class="screen-header-center-title">Checkout</div>
+
+      <a href="menu.html" class="screen-header-link" aria-label="Add more items">
+        + Menu
+      </a>
+    </header>
+
+    <!-- 3-Step Tracker (Matching Reference UI) -->
+    <div class="checkout-step-tracker" aria-label="Checkout Progress">
+      <div class="step-tracker-item active">
+        <span class="step-number-bubble">1</span>
+        <span class="step-label">Delivery</span>
+      </div>
+      <div class="step-tracker-line"></div>
+      <div class="step-tracker-item">
+        <span class="step-number-bubble">2</span>
+        <span class="step-label">Payment</span>
+      </div>
+      <div class="step-tracker-line"></div>
+      <div class="step-tracker-item">
+        <span class="step-number-bubble">3</span>
+        <span class="step-label">Review</span>
+      </div>
+    </div>
+
+    <!-- Main Checkout Form -->
+    <form id="checkout-page-form" class="checkout-form-flow">
+
+      <!-- Card 1: Delivery Information -->
+      <section class="checkout-section-card">
+        <div class="checkout-card-header">
+          <span class="card-header-icon">📍</span>
+          <h2 class="card-header-title">Delivery Information</h2>
+        </div>
+
+        <!-- Segmented Delivery / Pickup Switcher -->
+        <div class="delivery-pickup-toggle" role="group" aria-label="Choose delivery or pickup">
+          <button type="button" class="toggle-btn active" id="toggle-delivery-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            Delivery
+          </button>
+          <button type="button" class="toggle-btn" id="toggle-pickup-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            Pickup
+          </button>
+        </div>
+
+        <!-- Form Inputs -->
+        <div class="app-input-group">
+          <label class="app-input-label" for="checkout-name">Full Name *</label>
+          <input type="text" id="checkout-name" class="app-input" placeholder="e.g. Chioma Adebayo" required />
+        </div>
+
+        <div class="app-input-group">
+          <label class="app-input-label" for="checkout-phone">Phone Number (WhatsApp) *</label>
+          <input type="tel" id="checkout-phone" class="app-input" placeholder="e.g. 0812 345 6789" required />
+        </div>
+
+        <div class="app-input-group" id="delivery-address-field-wrap">
+          <label class="app-input-label" for="checkout-address">Delivery Address *</label>
+          <input type="text" id="checkout-address" class="app-input" placeholder="e.g. 14 Admiralty Way, Lekki Phase 1" required />
+        </div>
+
+        <div class="app-input-group">
+          <label class="app-input-label" for="checkout-notes">Notes / Special Instructions (Optional)</label>
+          <textarea id="checkout-notes" class="app-textarea" rows="2" placeholder="e.g. Extra syrup, call when at gate..."></textarea>
+        </div>
+      </section>
+
+      <!-- Card 2: Delivery Time -->
+      <section class="checkout-section-card">
+        <div class="checkout-card-header">
+          <span class="card-header-icon">⏰</span>
+          <h2 class="card-header-title">Delivery Time</h2>
+        </div>
+
+        <div class="time-pill-options">
+          <label class="time-pill-option" for="time-asap">
+            <input type="radio" id="time-asap" name="delivery_time" value="asap" checked />
+            <div class="time-pill-content">
+              <span class="time-title">As soon as possible</span>
+              <span class="time-badge">⚡ Same-Day Express</span>
+            </div>
+          </label>
+
+          <label class="time-pill-option" for="time-later">
+            <input type="radio" id="time-later" name="delivery_time" value="later" />
+            <div class="time-pill-content">
+              <span class="time-title">Schedule for later</span>
+              <span class="time-subtitle">Pick custom date & time</span>
+            </div>
+          </label>
+        </div>
+
+        <div class="app-input-group" id="scheduled-date-wrap" style="display: none; margin-top: 1rem;">
+          <label class="app-input-label" for="scheduled-date">Select Delivery Date *</label>
+          <input type="date" id="scheduled-date" class="app-input" />
+        </div>
+      </section>
+
+      <!-- Card 3: Order Summary -->
+      <section class="checkout-section-card">
+        <div class="checkout-card-header">
+          <span class="card-header-icon">🧾</span>
+          <h2 class="card-header-title">Order Summary</h2>
+        </div>
+
+        <div class="checkout-summary-list" id="checkout-summary-list">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-line-row">
+          <span>Subtotal</span>
+          <span id="checkout-screen-subtotal">₦0</span>
+        </div>
+        <div class="summary-line-row">
+          <span>Delivery Fee</span>
+          <span id="checkout-screen-delivery">₦2,000</span>
+        </div>
+        <div class="summary-line-row total-row">
+          <span>Total</span>
+          <span class="total-amount-display" id="checkout-screen-total">₦0</span>
+        </div>
+      </section>
+
+      <!-- Security Trust Pill -->
+      <div class="security-trust-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        </svg>
+        <span>Your information is encrypted & directly confirmed with Chef Ari</span>
+      </div>
+
+      <!-- Action / Submit CTA Button -->
+      <div class="screen-action-wrap" style="padding-bottom: 2.5rem;">
+        <button type="submit" class="screen-cta-btn" id="checkout-submit-btn">
+          <span>Continue to Payment</span>
+          <span id="checkout-submit-total"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>

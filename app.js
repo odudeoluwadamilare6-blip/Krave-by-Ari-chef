@@ -6,8 +6,22 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   // --- MENU DATA & STATE ---
+  let initialCart = [];
+  try {
+    const saved = localStorage.getItem('krave_cart');
+    if (saved) {
+      initialCart = JSON.parse(saved);
+      if (!Array.isArray(initialCart)) initialCart = [];
+    }
+  } catch (err) {
+    initialCart = [];
+  }
+
   const state = {
-    cart: [],
+    cart: initialCart,
+    deliveryMethod: 'delivery', // 'delivery' or 'pickup'
+    deliveryFee: 2000,
+    deliveryTimePref: 'asap', // 'asap' or 'scheduled'
     menuItems: [
       // 🥞 BREAKFAST & QUICK BITES: Pancakes
       {
@@ -85,13 +99,13 @@ document.addEventListener('DOMContentLoaded', () => {
         category: 'breakfast'
       },
 
-      // 🥟 SMALL CHOPS PACKS
+      // 🥟 SMALL CHOPS PACKS (Real Photos)
       {
         id: 10,
         name: 'Small Chops — Mini Pack',
         price: 4000,
         desc: '2 Samosa • 2 Spring Rolls • 5 Puff Puff • 1 Peppered Meat',
-        img: 'assets/images/small_chops_platter.jpg',
+        img: 'assets/images/small_chops_mini_4k.jpg',
         category: 'small-chops'
       },
       {
@@ -99,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
         name: 'Small Chops — Midi Pack',
         price: 7500,
         desc: '5 Samosa • 5 Spring Rolls • 7 Puff Puff • 1 Savory Chicken',
-        img: 'assets/images/small_chops_platter.jpg',
+        img: 'assets/images/small_chops_midi_7500.jpg',
         category: 'small-chops'
       },
       {
@@ -107,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         name: 'Small Chops — Standard Pack',
         price: 12000,
         desc: '8 Samosa • 8 Spring Rolls • 12 Puff Puff • 1 Big Chicken',
-        img: 'assets/images/small_chops_platter.jpg',
+        img: 'assets/images/small_chops_family_15k.jpg',
         category: 'small-chops'
       },
       {
@@ -115,7 +129,7 @@ document.addEventListener('DOMContentLoaded', () => {
         name: 'Small Chops — Family Pack',
         price: 15000,
         desc: '10 Samosa • 10 Spring Rolls • 12 Puff Puff • 2 Big Chicken',
-        img: 'assets/images/small_chops_platter.jpg',
+        img: 'assets/images/small_chops_family_15k.jpg',
         category: 'small-chops'
       },
 
@@ -349,12 +363,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3200);
   }
 
+  const saveCart = () => {
+    try {
+      localStorage.setItem('krave_cart', JSON.stringify(state.cart));
+    } catch (e) {}
+  };
+
   // --- CART FUNCTIONS ---
   function updateCartUI() {
     const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
     const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
-    // Update Badges
+    // Update Badges across all pages
     cartBadges.forEach(badge => {
       badge.textContent = totalItems;
       badge.style.transform = 'scale(1.35)';
@@ -370,10 +390,15 @@ document.addEventListener('DOMContentLoaded', () => {
       cartSubtotal.textContent = formatNaira(subtotal);
     }
 
-    // Render cart items
+    // Render drawer items
     if (state.cart.length === 0) {
       if (cartEmptyState) cartEmptyState.style.display = 'flex';
       if (cartItemsList) cartItemsList.style.display = 'none';
+      const drawerCheckoutDirect = document.getElementById('drawer-checkout-direct');
+      if (drawerCheckoutDirect) {
+        drawerCheckoutDirect.style.pointerEvents = 'none';
+        drawerCheckoutDirect.style.opacity = '0.5';
+      }
       if (checkoutBtn) {
         checkoutBtn.disabled = true;
         checkoutBtn.style.opacity = '0.5';
@@ -398,11 +423,19 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `).join('');
       }
+      const drawerCheckoutDirect = document.getElementById('drawer-checkout-direct');
+      if (drawerCheckoutDirect) {
+        drawerCheckoutDirect.style.pointerEvents = 'auto';
+        drawerCheckoutDirect.style.opacity = '1';
+      }
       if (checkoutBtn) {
         checkoutBtn.disabled = false;
         checkoutBtn.style.opacity = '1';
       }
     }
+
+    renderCartPage();
+    renderCheckoutPage();
   }
 
   function addToCart(product) {
@@ -415,11 +448,12 @@ document.addEventListener('DOMContentLoaded', () => {
         name: product.name,
         price: Number(product.price),
         img: product.img,
+        desc: product.desc || '',
         qty: 1
       });
     }
+    saveCart();
     updateCartUI();
-    openCart();
     showToast(`Added ${product.name} to your bag!`);
   }
 
@@ -435,7 +469,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Cart Triggers
   cartTriggers.forEach(btn => {
-    btn.addEventListener('click', openCart);
+    btn.addEventListener('click', (e) => {
+      // If clicking on a page that is NOT cart.html, open cart or navigate
+      if (window.location.pathname.includes('cart.html')) return;
+      openCart();
+    });
   });
 
   if (closeCartBtn) closeCartBtn.addEventListener('click', closeCart);
@@ -444,12 +482,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (exploreTreatsBtn) {
     exploreTreatsBtn.addEventListener('click', () => {
       closeCart();
-      const favSection = document.getElementById('favorites');
-      if (favSection) favSection.scrollIntoView({ behavior: 'smooth' });
+      window.location.href = 'menu.html';
     });
   }
 
-  // Cart Items Click (Qty & Remove)
+  // Drawer Cart Items Click (Qty & Remove)
   if (cartItemsList) {
     cartItemsList.addEventListener('click', (e) => {
       const incBtn = e.target.closest('.inc-qty');
@@ -461,6 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const item = state.cart.find(i => i.id === id);
         if (item) {
           item.qty += 1;
+          saveCart();
           updateCartUI();
         }
       } else if (decBtn) {
@@ -471,11 +509,13 @@ document.addEventListener('DOMContentLoaded', () => {
           if (item.qty <= 0) {
             state.cart = state.cart.filter(i => i.id !== id);
           }
+          saveCart();
           updateCartUI();
         }
       } else if (delBtn) {
         const id = parseInt(delBtn.dataset.id, 10);
         state.cart = state.cart.filter(i => i.id !== id);
+        saveCart();
         updateCartUI();
         showToast('Item removed from bag');
       }
@@ -490,9 +530,256 @@ document.addEventListener('DOMContentLoaded', () => {
       const name = addBtn.dataset.name;
       const price = parseInt(addBtn.dataset.price, 10);
       const img = addBtn.dataset.img;
-      addToCart({ id, name, price, img });
+      const desc = addBtn.dataset.desc || '';
+      addToCart({ id, name, price, img, desc });
     }
   });
+
+  // --- DEDICATED CART PAGE LOGIC (cart.html) ---
+  function renderCartPage() {
+    const itemsContainer = document.getElementById('cart-screen-items-container');
+    const subtotalEl = document.getElementById('cart-screen-subtotal');
+    const deliveryEl = document.getElementById('cart-screen-delivery');
+    const totalEl = document.getElementById('cart-screen-total');
+    const contentEl = document.getElementById('cart-screen-content');
+    const emptyEl = document.getElementById('cart-screen-empty-state');
+    const badgeEl = document.getElementById('cart-nav-badge');
+
+    if (!itemsContainer) return;
+
+    const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const totalCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+    const deliveryFee = state.cart.length > 0 ? (state.deliveryMethod === 'pickup' ? 0 : state.deliveryFee) : 0;
+    const grandTotal = subtotal + deliveryFee;
+
+    if (badgeEl) badgeEl.textContent = totalCount;
+
+    if (state.cart.length === 0) {
+      if (emptyEl) emptyEl.style.display = 'flex';
+      if (contentEl) contentEl.style.display = 'none';
+    } else {
+      if (emptyEl) emptyEl.style.display = 'none';
+      if (contentEl) contentEl.style.display = 'block';
+
+      itemsContainer.innerHTML = state.cart.map(item => `
+        <div class="cart-screen-card" data-id="${item.id}">
+          <div class="cart-card-thumb">
+            <img src="${item.img}" alt="${item.name}" />
+          </div>
+          <div class="cart-card-info">
+            <div class="cart-card-top-row">
+              <div class="cart-card-title-group">
+                <h4 class="cart-card-name">${item.name}</h4>
+                <span class="cart-card-subtitle">${item.desc || 'Freshly prepared daily'}</span>
+              </div>
+              <button class="cart-card-delete-btn" data-id="${item.id}" aria-label="Remove ${item.name}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+            <div class="cart-card-action-row">
+              <span class="cart-card-price">${formatNaira(item.price * item.qty)}</span>
+              <div class="cart-screen-qty-pill">
+                <button class="screen-qty-btn dec-screen-qty" data-id="${item.id}">–</button>
+                <span class="screen-qty-val">${item.qty}</span>
+                <button class="screen-qty-btn inc-screen-qty" data-id="${item.id}">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      if (subtotalEl) subtotalEl.textContent = formatNaira(subtotal);
+      if (deliveryEl) deliveryEl.textContent = formatNaira(deliveryFee);
+      if (totalEl) totalEl.textContent = formatNaira(grandTotal);
+    }
+  }
+
+  // Cart Page Click Listeners
+  const cartItemsContainer = document.getElementById('cart-screen-items-container');
+  if (cartItemsContainer) {
+    cartItemsContainer.addEventListener('click', (e) => {
+      const incBtn = e.target.closest('.inc-screen-qty');
+      const decBtn = e.target.closest('.dec-screen-qty');
+      const delBtn = e.target.closest('.cart-card-delete-btn');
+
+      if (incBtn) {
+        const id = parseInt(incBtn.dataset.id, 10);
+        const item = state.cart.find(i => i.id === id);
+        if (item) {
+          item.qty += 1;
+          saveCart();
+          updateCartUI();
+        }
+      } else if (decBtn) {
+        const id = parseInt(decBtn.dataset.id, 10);
+        const item = state.cart.find(i => i.id === id);
+        if (item) {
+          item.qty -= 1;
+          if (item.qty <= 0) {
+            state.cart = state.cart.filter(i => i.id !== id);
+          }
+          saveCart();
+          updateCartUI();
+        }
+      } else if (delBtn) {
+        const id = parseInt(delBtn.dataset.id, 10);
+        state.cart = state.cart.filter(i => i.id !== id);
+        saveCart();
+        updateCartUI();
+        showToast('Item removed from cart');
+      }
+    });
+  }
+
+  // Clear All Button on Cart Page
+  const clearAllBtn = document.getElementById('clear-all-cart-btn');
+  if (clearAllBtn) {
+    clearAllBtn.addEventListener('click', () => {
+      if (state.cart.length === 0) return;
+      state.cart = [];
+      saveCart();
+      updateCartUI();
+      showToast('Cleared all items from your cart 🗑️');
+    });
+  }
+
+  // --- DEDICATED CHECKOUT PAGE LOGIC (checkout.html) ---
+  function renderCheckoutPage() {
+    const summaryList = document.getElementById('checkout-summary-list');
+    const subtotalEl = document.getElementById('checkout-screen-subtotal');
+    const deliveryEl = document.getElementById('checkout-screen-delivery');
+    const totalEl = document.getElementById('checkout-screen-total');
+    const submitBtnTotal = document.getElementById('checkout-submit-total');
+
+    if (!summaryList && !subtotalEl) return;
+
+    const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const deliveryFee = state.deliveryMethod === 'pickup' ? 0 : state.deliveryFee;
+    const grandTotal = subtotal + deliveryFee;
+
+    if (summaryList) {
+      if (state.cart.length > 0) {
+        summaryList.innerHTML = state.cart.map(item => `
+          <div class="checkout-summary-row">
+            <span>${item.qty}x ${item.name}</span>
+            <span class="checkout-summary-price">${formatNaira(item.price * item.qty)}</span>
+          </div>
+        `).join('');
+      } else {
+        summaryList.innerHTML = '<p class="checkout-empty-notice">Your bag is currently empty. <a href="menu.html">Explore our menu</a></p>';
+      }
+    }
+
+    if (subtotalEl) subtotalEl.textContent = formatNaira(subtotal);
+    if (deliveryEl) deliveryEl.textContent = state.deliveryMethod === 'pickup' ? 'Free (Pickup)' : formatNaira(deliveryFee);
+    if (totalEl) totalEl.textContent = formatNaira(grandTotal);
+    if (submitBtnTotal) submitBtnTotal.textContent = ` (${formatNaira(grandTotal)})`;
+  }
+
+  // Checkout Page Form & Toggles
+  const toggleDeliveryBtn = document.getElementById('toggle-delivery-btn');
+  const togglePickupBtn = document.getElementById('toggle-pickup-btn');
+  const addressFieldWrap = document.getElementById('delivery-address-field-wrap');
+  const addressInput = document.getElementById('checkout-address');
+
+  if (toggleDeliveryBtn && togglePickupBtn) {
+    toggleDeliveryBtn.addEventListener('click', () => {
+      state.deliveryMethod = 'delivery';
+      toggleDeliveryBtn.classList.add('active');
+      togglePickupBtn.classList.remove('active');
+      if (addressFieldWrap) addressFieldWrap.style.display = 'block';
+      if (addressInput) addressInput.required = true;
+      renderCheckoutPage();
+    });
+
+    togglePickupBtn.addEventListener('click', () => {
+      state.deliveryMethod = 'pickup';
+      togglePickupBtn.classList.add('active');
+      toggleDeliveryBtn.classList.remove('active');
+      if (addressFieldWrap) addressFieldWrap.style.display = 'none';
+      if (addressInput) addressInput.required = false;
+      renderCheckoutPage();
+    });
+  }
+
+  // Checkout Delivery Time Radio Selector
+  const timeRadioAsap = document.getElementById('time-asap');
+  const timeRadioLater = document.getElementById('time-later');
+  const scheduledWrap = document.getElementById('scheduled-date-wrap');
+  const scheduledDateInput = document.getElementById('scheduled-date');
+
+  if (timeRadioAsap && timeRadioLater) {
+    timeRadioAsap.addEventListener('change', () => {
+      if (timeRadioAsap.checked) {
+        state.deliveryTimePref = 'asap';
+        if (scheduledWrap) scheduledWrap.style.display = 'none';
+        if (scheduledDateInput) scheduledDateInput.required = false;
+      }
+    });
+
+    timeRadioLater.addEventListener('change', () => {
+      if (timeRadioLater.checked) {
+        state.deliveryTimePref = 'scheduled';
+        if (scheduledWrap) scheduledWrap.style.display = 'block';
+        if (scheduledDateInput) {
+          scheduledDateInput.required = true;
+          const today = new Date().toISOString().split('T')[0];
+          scheduledDateInput.min = today;
+          if (!scheduledDateInput.value) scheduledDateInput.value = today;
+        }
+      }
+    });
+  }
+
+  // Handle Checkout Page Form Submission
+  const checkoutPageForm = document.getElementById('checkout-page-form');
+  if (checkoutPageForm) {
+    checkoutPageForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (state.cart.length === 0) {
+        showToast('Please add items to your cart before proceeding!');
+        return;
+      }
+
+      const name = document.getElementById('checkout-name').value.trim();
+      const phone = document.getElementById('checkout-phone').value.trim();
+      const address = state.deliveryMethod === 'delivery' ? (document.getElementById('checkout-address') ? document.getElementById('checkout-address').value.trim() : '') : 'Pickup at Ari Patisserie Kitchen';
+      const notes = document.getElementById('checkout-notes') ? document.getElementById('checkout-notes').value.trim() : '';
+      const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const deliveryFee = state.deliveryMethod === 'pickup' ? 0 : state.deliveryFee;
+      const grandTotal = subtotal + deliveryFee;
+
+      const isAsap = state.deliveryTimePref === 'asap';
+      const scheduledDateVal = document.getElementById('scheduled-date') ? document.getElementById('scheduled-date').value : '';
+
+      let itemsSummary = state.cart.map(i => `• ${i.qty}x ${i.name} (${formatNaira(i.price * i.qty)})`).join('\n');
+
+      const whatsappText = encodeURIComponent(
+        `*🎂 New Order Checkout — Krave by Ari*\n\n` +
+        `*Order Type:* ${state.deliveryMethod === 'pickup' ? '🛍️ In-Store Pickup' : '🚚 Doorstep Delivery'}\n` +
+        `*Customer Name:* ${name}\n` +
+        `*Phone / WhatsApp:* ${phone}\n` +
+        (state.deliveryMethod === 'delivery' ? `*Delivery Address:* ${address}\n` : `*Pickup Location:* Ari Patisserie Kitchen\n`) +
+        `*Delivery Time:* ${isAsap ? '⚡ As Soon As Possible (Same-Day Express Dispatch)' : `📅 Scheduled Date: ${scheduledDateVal}`}\n\n` +
+        `*Order Items:*\n${itemsSummary}\n\n` +
+        `*Subtotal:* ${formatNaira(subtotal)}\n` +
+        `*Delivery Fee:* ${state.deliveryMethod === 'pickup' ? 'Free (Pickup)' : formatNaira(deliveryFee)}\n` +
+        `*Total Amount:* ${formatNaira(grandTotal)}\n` +
+        (notes ? `\n*Additional Notes:* ${notes}\n` : '\n') +
+        `Please confirm preparation availability and payment account details!`
+      );
+
+      showToast('Opening WhatsApp to complete your payment & order! 📱');
+
+      setTimeout(() => {
+        window.open(`https://wa.me/2348160128286?text=${whatsappText}`, '_blank');
+      }, 400);
+    });
+  }
+
 
   // --- CHECKOUT & ORDER MODAL (WHATSAPP INTEGRATION) ---
   function openOrderModal() {
@@ -515,12 +802,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Set minimum delivery date to tomorrow
+    // Allow and default to same-day delivery (today's date)
     const dateInput = document.getElementById('order-date');
     if (dateInput) {
-      const tomorrow = new Date();
-      tomorrow.setDate(tomorrow.getDate() + 1);
-      dateInput.min = tomorrow.toISOString().split('T')[0];
+      const today = new Date();
+      const todayStr = today.toISOString().split('T')[0];
+      dateInput.min = todayStr;
+      if (!dateInput.value) {
+        dateInput.value = todayStr;
+      }
     }
 
     orderModal.showModal();
@@ -546,6 +836,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const notes = document.getElementById('order-notes').value.trim();
       const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
+      const todayStr = new Date().toISOString().split('T')[0];
+      const isSameDay = (date === todayStr);
+
       let itemsSummary = state.cart.map(i => `• ${i.qty}x ${i.name} (${formatNaira(i.price * i.qty)})`).join('\n');
       if (!itemsSummary) itemsSummary = 'Custom dessert inquiry';
 
@@ -553,11 +846,12 @@ document.addEventListener('DOMContentLoaded', () => {
         `*🎂 New Order Request — Krave by Ari*\n\n` +
         `*Customer Name:* ${name}\n` +
         `*Phone / WhatsApp:* ${phone}\n` +
-        `*Delivery Date:* ${date}\n` +
+        `*Delivery Date:* ${date}${isSameDay ? ' ⚡ [SAME-DAY DELIVERY DISPATCH REQUEST]' : ''}\n` +
         `*Delivery Address:* ${address}\n\n` +
         `*Order Items:*\n${itemsSummary}\n\n` +
         `*Subtotal:* ${formatNaira(subtotal)}\n` +
-        (notes ? `*Custom Notes / Inscription:* ${notes}\n\n` : '\n') +
+        (notes ? `*Custom Notes / Requirements:* ${notes}\n\n` : '\n') +
+        (isSameDay ? `⚡ *URGENT:* Same-day preparation and delivery requested!\n` : '') +
         `Please confirm order availability and dispatch schedule!`
       );
 
@@ -629,6 +923,54 @@ document.addEventListener('DOMContentLoaded', () => {
       openMenuExplorer(cat);
     });
   });
+
+  // --- DEDICATED MENU PAGE RENDERER (menu.html) ---
+  const dedicatedMenuGrid = document.getElementById('dedicated-menu-grid');
+  const pageCategoryFilters = document.querySelectorAll('.page-category-btn');
+
+  function renderDedicatedPageMenu(category = 'all') {
+    if (!dedicatedMenuGrid) return;
+    const filtered = category === 'all'
+      ? state.menuItems
+      : state.menuItems.filter(item => item.category === category);
+
+    dedicatedMenuGrid.innerHTML = filtered.map(item => `
+      <article class="menu-page-card" data-category="${item.category}">
+        <div class="menu-card-img-wrap">
+          <img src="${item.img}" alt="${item.name}" class="menu-card-img" loading="lazy" />
+          <span class="badge-same-day-tag">⚡ Same-Day Delivery</span>
+        </div>
+        <div class="menu-card-content">
+          <div class="menu-card-meta">
+            <span class="menu-card-cat-label">${item.category.replace('-', ' ').toUpperCase()}</span>
+            <h3 class="menu-card-title">${item.name}</h3>
+            <p class="menu-card-desc">${item.desc}</p>
+          </div>
+          <div class="menu-card-bottom">
+            <div class="menu-card-price-box">
+              <span class="price-label">Price</span>
+              <span class="menu-card-price">${formatNaira(item.price)}</span>
+            </div>
+            <button class="btn-add-cart btn-menu-add" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}" data-img="${item.img}" aria-label="Add ${item.name} to bag">
+              <img src="assets/images/icon_cart_add.svg" alt="" width="18" height="18" />
+              <span>Add to Bag</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  if (dedicatedMenuGrid) {
+    renderDedicatedPageMenu('all');
+    pageCategoryFilters.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pageCategoryFilters.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderDedicatedPageMenu(btn.dataset.category);
+      });
+    });
+  }
 
   // --- SEARCH MODAL ---
   function renderSearchResults(query = '') {

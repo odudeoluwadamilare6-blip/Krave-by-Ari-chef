@@ -34,7 +34,7 @@
       <div class="nav-pill-container" id="nav-pill-container">
         <nav class="nav-pill-links" id="nav-pill-links" aria-label="Primary Navigation">
           <a href="#hero" class="pill-link active">Home</a>
-          <a href="#specialty" class="pill-link">Menu</a>
+          <a href="menu.html" class="pill-link">Menu</a>
           <a href="#favorites" class="pill-link">Favorites</a>
           <a href="#chef-services" class="pill-link">Chef Services</a>
           <a href="#about" class="pill-link">About</a>
@@ -98,7 +98,7 @@
     <div class="mobile-nav-drawer" id="mobile-nav-drawer">
       <nav class="mobile-nav-links">
         <a href="#hero" class="mobile-nav-link">Home</a>
-        <a href="#specialty" class="mobile-nav-link">Menu</a>
+        <a href="menu.html" class="mobile-nav-link">Menu</a>
         <a href="#favorites" class="mobile-nav-link">Favorites</a>
         <a href="#chef-services" class="mobile-nav-link">Chef Services</a>
         <a href="#about" class="mobile-nav-link">About</a>
@@ -141,6 +141,13 @@
             From everyday cravings to bespoke chef catering — we elevate every bite.
           </p>
 
+          <!-- Same-Day Delivery Badge -->
+          <div class="hero-sameday-badge-wrap" style="margin-bottom: 1.5rem;">
+            <span style="display:inline-flex; align-items:center; gap:0.4rem; background:#fff0f6; border:1px solid #fbcfe8; color:var(--deep-pink); font-size:0.85rem; font-weight:700; padding:0.4rem 1rem; border-radius:9999px;">
+              ⚡ Guaranteed Same-Day Delivery Available in Lagos & Environs!
+            </span>
+          </div>
+
           <!-- CTA Buttons -->
           <div class="hero-btn-row">
             <button class="btn-pink-pill" id="hero-order-btn">
@@ -150,9 +157,9 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </button>
-            <button class="btn-outline-pill" id="hero-view-menu-btn">
+            <a href="menu.html" class="btn-outline-pill" id="hero-view-menu-btn" style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center;">
               View menu
-            </button>
+            </a>
           </div>
 
           <!-- Trust & Value Badges -->
@@ -353,14 +360,14 @@
           <!-- Product 2: Small Chops Midi Pack -->
           <article class="product-card">
             <div class="product-img-box">
-              <img src="assets/images/small_chops_platter.jpg" alt="Small Chops Midi Pack" class="product-img" loading="lazy" />
+              <img src="assets/images/small_chops_midi_7500.jpg" alt="Small Chops Midi Pack" class="product-img" loading="lazy" />
             </div>
             <div class="product-details">
               <h3 class="product-name">Small Chops — Midi Pack</h3>
               <p class="product-caption">5 Samosa • 5 Spring Rolls • 7 Puff Puff • 1 Chicken</p>
               <div class="product-action-row">
                 <span class="product-price">₦7,500</span>
-                <button class="btn-add-cart" data-id="11" data-name="Small Chops — Midi Pack" data-price="7500" data-img="assets/images/small_chops_platter.jpg" aria-label="Add Small Chops Midi Pack to cart">
+                <button class="btn-add-cart" data-id="11" data-name="Small Chops — Midi Pack" data-price="7500" data-img="assets/images/small_chops_midi_7500.jpg" aria-label="Add Small Chops Midi Pack to cart">
                   <img src="assets/images/icon_cart_add.svg" alt="Add to cart" width="18" height="18" />
                 </button>
               </div>
@@ -405,9 +412,9 @@
 
         <!-- View Full Menu Button -->
         <div class="view-menu-wrapper text-center">
-          <button class="btn-view-full-menu" id="view-full-menu-btn">
+          <a href="menu.html" class="btn-view-full-menu" id="view-full-menu-btn" style="text-decoration:none; display:inline-block;">
             View Full Menu →
-          </button>
+          </a>
         </div>
 
       </div>
@@ -745,10 +752,15 @@
         <span>Subtotal</span>
         <span class="cart-subtotal" id="cart-subtotal">₦0</span>
       </div>
-      <p class="summary-note">Delivery fee calculated upon order confirmation.</p>
-      <button class="btn-pink-pill w-full checkout-btn" id="checkout-btn">
-        Proceed to Checkout
-      </button>
+      <p class="summary-note">⚡ Express Same-Day Delivery available across town.</p>
+      <div style="display:flex; flex-direction:column; gap: 0.5rem; width:100%; margin-top:0.5rem;">
+        <a href="cart.html" class="btn-pink-pill w-full text-center" style="text-decoration:none; display:flex; justify-content:center; align-items:center; background:#ffffff; color:var(--deep-pink); border:2px solid var(--deep-pink); box-shadow:none;">
+          View Full Cart 🛒
+        </a>
+        <a href="checkout.html" class="btn-pink-pill w-full text-center checkout-btn" id="drawer-checkout-direct" style="text-decoration:none; display:flex; justify-content:center; align-items:center;">
+          Proceed to Checkout →
+        </a>
+      </div>
     </div>
   </aside>
 
