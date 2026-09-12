@@ -74,7 +74,7 @@
           </svg>
         </button>
 
-        <button class="pill-icon-btn mobile-cart-btn" id="mobile-cart-trigger" aria-label="View shopping bag">
+        <button class="pill-icon-btn cart-trigger mobile-cart-btn" id="mobile-cart-trigger" aria-label="View shopping bag">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
@@ -141,12 +141,7 @@
             From everyday cravings to bespoke chef catering — we elevate every bite.
           </p>
 
-          <!-- Same-Day Delivery Badge -->
-          <div class="hero-sameday-badge-wrap" style="margin-bottom: 1.5rem;">
-            <span style="display:inline-flex; align-items:center; gap:0.4rem; background:#fff0f6; border:1px solid #fbcfe8; color:var(--deep-pink); font-size:0.85rem; font-weight:700; padding:0.4rem 1rem; border-radius:9999px;">
-              ⚡ Guaranteed Same-Day Delivery Available in Lagos & Environs!
-            </span>
-          </div>
+
 
           <!-- CTA Buttons -->
           <div class="hero-btn-row">
@@ -193,7 +188,7 @@
         <!-- Right Hero Visual: Organic Masked Celebration Drip Cake -->
         <div class="hero-visual-wrapper">
           <div class="hero-cake-container">
-            <img src="assets/images/hero_vector_cake.png" alt="Signature drip celebration cake by Krave by Ari" class="hero-vector-cake-img" />
+            <img src="assets/images/hero_cake.jpg" alt="Signature drip celebration cake by Krave by Ari" class="hero-vector-cake-img" style="border-radius: 28px; object-fit: cover; box-shadow: 0 16px 40px rgba(0,0,0,0.12);" />
           </div>
         </div>
 
@@ -264,13 +259,13 @@
         <!-- Left Image Composition -->
         <div class="about-visuals">
           <div class="about-img-frame cupcakes-frame">
-            <img src="assets/images/about_cupcakes.png" alt="Pink frosted cupcakes" class="about-img" />
+            <img src="assets/images/about_cupcakes.jpg" alt="Fresh artisan gourmet cupcakes" class="about-img" />
             <div class="badge-made-with-love">
               <span>Made with Love 🩷</span>
             </div>
           </div>
           <div class="about-img-frame chef-frame">
-            <img src="assets/images/about_chef.png" alt="Pastry Chef Ari crafting artisan pastries" class="about-img" />
+            <img src="assets/images/chef_ari.jpg" alt="Pastry Chef Ari crafting artisan pastries" class="about-img" />
           </div>
           <!-- Subtle script signature watermark -->
           <div class="about-watermark-text" aria-hidden="true">Krave Ari</div>
@@ -337,72 +332,112 @@
           </p>
         </div>
 
-        <!-- 4 Product Cards Grid -->
+        <!-- 4 Product Cards Grid (Matching Reference Design) -->
         <div class="products-grid">
           
-          <!-- Product 1: Oreo Pancakes -->
+          <!-- Product 1: Whole Wheat Loaf -->
           <article class="product-card">
             <div class="product-img-box">
-              <img src="assets/images/pancakes_breakfast.jpg" alt="Oreo Pancakes Stack" class="product-img" loading="lazy" />
+              <img src="assets/images/whole_wheat_loaf.jpg" alt="Whole Wheat Loaf" class="product-img" loading="lazy" />
             </div>
             <div class="product-details">
-              <h3 class="product-name">Oreo Pancakes</h3>
-              <p class="product-caption">4 fluffy pancakes, sausages, eggs & syrup</p>
+              <div class="product-top-row">
+                <h3 class="product-name">Whole Wheat Loaf</h3>
+              </div>
+              <p class="product-caption">Nutritious, fiber-rich, and wholesome loaves.</p>
+              <div class="product-action-row">
+                <span class="product-price">₦4,500</span>
+                <button class="btn-add-cart" data-id="101" data-name="Whole Wheat Loaf" data-price="4500" data-img="assets/images/whole_wheat_loaf.jpg" data-desc="Nutritious, fiber-rich, and wholesome loaves." aria-label="Add Whole Wheat Loaf to cart">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 11-1 9"></path>
+                    <path d="m19 11-4-7"></path>
+                    <path d="M2 11h20"></path>
+                    <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.6-7.4"></path>
+                    <path d="m4.5 15.5h15"></path>
+                    <path d="m5 11 4-7"></path>
+                    <path d="m9 11 1 9"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 2: Sweet Berry Muffin -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="assets/images/sweet_berry_muffin.jpg" alt="Sweet Berry Muffin" class="product-img" loading="lazy" />
+            </div>
+            <div class="product-details">
+              <div class="product-top-row">
+                <h3 class="product-name">Sweet Berry Muffin</h3>
+              </div>
+              <p class="product-caption">Soft muffin filled with fresh, juicy blueberries.</p>
+              <div class="product-action-row">
+                <span class="product-price">₦6,500</span>
+                <button class="btn-add-cart" data-id="102" data-name="Sweet Berry Muffin" data-price="6500" data-img="assets/images/sweet_berry_muffin.jpg" data-desc="Soft muffin filled with fresh, juicy blueberries." aria-label="Add Sweet Berry Muffin to cart">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 11-1 9"></path>
+                    <path d="m19 11-4-7"></path>
+                    <path d="M2 11h20"></path>
+                    <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.6-7.4"></path>
+                    <path d="m4.5 15.5h15"></path>
+                    <path d="m5 11 4-7"></path>
+                    <path d="m9 11 1 9"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 3: Red Velvet Treat -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="assets/images/red_velvet_treat.jpg" alt="Red Velvet Treat" class="product-img" loading="lazy" />
+            </div>
+            <div class="product-details">
+              <div class="product-top-row">
+                <h3 class="product-name">Red Velvet Treat</h3>
+              </div>
+              <p class="product-caption">Rich, moist red velvet with creamy frosting.</p>
+              <div class="product-action-row">
+                <span class="product-price">₦7,000</span>
+                <button class="btn-add-cart" data-id="103" data-name="Red Velvet Treat" data-price="7000" data-img="assets/images/red_velvet_treat.jpg" data-desc="Rich, moist red velvet with creamy frosting." aria-label="Add Red Velvet Treat to cart">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 11-1 9"></path>
+                    <path d="m19 11-4-7"></path>
+                    <path d="M2 11h20"></path>
+                    <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.6-7.4"></path>
+                    <path d="m4.5 15.5h15"></path>
+                    <path d="m5 11 4-7"></path>
+                    <path d="m9 11 1 9"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Product 4: Frosted Bliss Donut -->
+          <article class="product-card">
+            <div class="product-img-box">
+              <img src="assets/images/frosted_bliss_donut.jpg" alt="Frosted Bliss Donut" class="product-img" loading="lazy" />
+            </div>
+            <div class="product-details">
+              <div class="product-top-row">
+                <h3 class="product-name">Frosted Bliss Donut</h3>
+              </div>
+              <p class="product-caption">Soft blue donut with vibrant pink sprinkles delight.</p>
               <div class="product-action-row">
                 <span class="product-price">₦5,000</span>
-                <button class="btn-add-cart" data-id="1" data-name="Oreo Pancakes" data-price="5000" data-img="assets/images/pancakes_breakfast.jpg" aria-label="Add Oreo Pancakes to cart">
-                  <img src="assets/images/icon_cart_add.svg" alt="Add to cart" width="18" height="18" />
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 2: Small Chops Midi Pack -->
-          <article class="product-card">
-            <div class="product-img-box">
-              <img src="assets/images/small_chops_midi_7500.jpg" alt="Small Chops Midi Pack" class="product-img" loading="lazy" />
-            </div>
-            <div class="product-details">
-              <h3 class="product-name">Small Chops — Midi Pack</h3>
-              <p class="product-caption">5 Samosa • 5 Spring Rolls • 7 Puff Puff • 1 Chicken</p>
-              <div class="product-action-row">
-                <span class="product-price">₦7,500</span>
-                <button class="btn-add-cart" data-id="11" data-name="Small Chops — Midi Pack" data-price="7500" data-img="assets/images/small_chops_midi_7500.jpg" aria-label="Add Small Chops Midi Pack to cart">
-                  <img src="assets/images/icon_cart_add.svg" alt="Add to cart" width="18" height="18" />
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 3: Banana Bread Midi Loaf -->
-          <article class="product-card">
-            <div class="product-img-box">
-              <img src="assets/images/banana_bread_loaf.jpg" alt="Banana Bread Midi Loaf" class="product-img" loading="lazy" />
-            </div>
-            <div class="product-details">
-              <h3 class="product-name">Banana Bread — Midi Loaf</h3>
-              <p class="product-caption">Generous artisan loaf baked ultra-moist</p>
-              <div class="product-action-row">
-                <span class="product-price">₦4,100</span>
-                <button class="btn-add-cart" data-id="15" data-name="Banana Bread — Midi Loaf" data-price="4100" data-img="assets/images/banana_bread_loaf.jpg" aria-label="Add Banana Bread Midi Loaf to cart">
-                  <img src="assets/images/icon_cart_add.svg" alt="Add to cart" width="18" height="18" />
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 4: Nigerian Meat Pie -->
-          <article class="product-card">
-            <div class="product-img-box">
-              <img src="assets/images/meat_pie_pastry.jpg" alt="Nigerian Meat Pie" class="product-img" loading="lazy" />
-            </div>
-            <div class="product-details">
-              <h3 class="product-name">Nigerian Meat Pie</h3>
-              <p class="product-caption">Flaky golden crust packed with seasoned minced beef</p>
-              <div class="product-action-row">
-                <span class="product-price">₦1,500</span>
-                <button class="btn-add-cart" data-id="19" data-name="Nigerian Meat Pie" data-price="1500" data-img="assets/images/meat_pie_pastry.jpg" aria-label="Add Nigerian Meat Pie to cart">
-                  <img src="assets/images/icon_cart_add.svg" alt="Add to cart" width="18" height="18" />
+                <button class="btn-add-cart" data-id="104" data-name="Frosted Bliss Donut" data-price="5000" data-img="assets/images/frosted_bliss_donut.jpg" data-desc="Soft blue donut with vibrant pink sprinkles delight." aria-label="Add Frosted Bliss Donut to cart">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 11-1 9"></path>
+                    <path d="m19 11-4-7"></path>
+                    <path d="M2 11h20"></path>
+                    <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.6-7.4"></path>
+                    <path d="m4.5 15.5h15"></path>
+                    <path d="m5 11 4-7"></path>
+                    <path d="m9 11 1 9"></path>
+                  </svg>
                 </button>
               </div>
             </div>
@@ -447,7 +482,7 @@
               "The best cakes I've ever had! Every bite tastes like love. 🩷"
             </p>
             <div class="customer-info-row">
-              <img src="assets/images/avatar_tolu.png" alt="Tolu A." class="customer-avatar" />
+              <img src="assets/images/avatar_tolu.jpg" alt="Tolu A." class="customer-avatar" />
               <div class="customer-meta">
                 <span class="customer-name">Tolu A.</span>
                 <div class="star-rating" aria-label="5 stars">
@@ -472,7 +507,7 @@
               "Beautiful designs, amazing taste and great service!"
             </p>
             <div class="customer-info-row">
-              <img src="assets/images/avatar_mide.png" alt="Mide K." class="customer-avatar" />
+              <img src="assets/images/avatar_mide.jpg" alt="Mide K." class="customer-avatar" />
               <div class="customer-meta">
                 <span class="customer-name">Mide K.</span>
                 <div class="star-rating" aria-label="5 stars">
@@ -497,7 +532,7 @@
               "Krave by Ari never disappoints. My go-to for desserts! 😍"
             </p>
             <div class="customer-info-row">
-              <img src="assets/images/avatar_funmi.png" alt="Funmi D." class="customer-avatar" />
+              <img src="assets/images/avatar_funmi.jpg" alt="Funmi D." class="customer-avatar" />
               <div class="customer-meta">
                 <span class="customer-name">Funmi D.</span>
                 <div class="star-rating" aria-label="5 stars">
@@ -752,7 +787,7 @@
         <span>Subtotal</span>
         <span class="cart-subtotal" id="cart-subtotal">₦0</span>
       </div>
-      <p class="summary-note">⚡ Express Same-Day Delivery available across town.</p>
+      <p class="summary-note">🧁 Freshly prepared & safely packaged with care.</p>
       <div style="display:flex; flex-direction:column; gap: 0.5rem; width:100%; margin-top:0.5rem;">
         <a href="cart.html" class="btn-pink-pill w-full text-center" style="text-decoration:none; display:flex; justify-content:center; align-items:center; background:#ffffff; color:var(--deep-pink); border:2px solid var(--deep-pink); box-shadow:none;">
           View Full Cart 🛒

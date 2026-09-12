@@ -23,6 +23,44 @@ document.addEventListener('DOMContentLoaded', () => {
     deliveryFee: 2000,
     deliveryTimePref: 'asap', // 'asap' or 'scheduled'
     menuItems: [
+      // 🌟 POPULAR PICKS & REFERENCE TREATS
+      {
+        id: 101,
+        name: 'Whole Wheat Loaf',
+        price: 4500,
+        desc: 'Nutritious, fiber-rich, and wholesome loaves.',
+        img: 'assets/images/whole_wheat_loaf.jpg',
+        category: 'banana-bread',
+        stock: 40
+      },
+      {
+        id: 102,
+        name: 'Sweet Berry Muffin',
+        price: 6500,
+        desc: 'Soft muffin filled with fresh, juicy blueberries.',
+        img: 'assets/images/sweet_berry_muffin.jpg',
+        category: 'pastries',
+        stock: 40
+      },
+      {
+        id: 103,
+        name: 'Red Velvet Treat',
+        price: 7000,
+        desc: 'Rich, moist red velvet with creamy frosting.',
+        img: 'assets/images/red_velvet_treat.jpg',
+        category: 'pastries',
+        stock: 40
+      },
+      {
+        id: 104,
+        name: 'Frosted Bliss Donut',
+        price: 5000,
+        desc: 'Soft blue donut with vibrant pink sprinkles delight.',
+        img: 'assets/images/frosted_bliss_donut.jpg',
+        category: 'pastries',
+        stock: 10
+      },
+
       // 🥞 BREAKFAST & QUICK BITES: Pancakes
       {
         id: 1,
@@ -467,11 +505,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (drawerOverlay) drawerOverlay.classList.remove('active');
   }
 
-  // Cart Triggers
-  cartTriggers.forEach(btn => {
+  // Cart Triggers (Both Desktop and Mobile)
+  const allCartTriggers = document.querySelectorAll('#cart-trigger, #mobile-cart-trigger, .cart-trigger, .mobile-cart-btn');
+  allCartTriggers.forEach(btn => {
     btn.addEventListener('click', (e) => {
-      // If clicking on a page that is NOT cart.html, open cart or navigate
-      if (window.location.pathname.includes('cart.html')) return;
+      e.preventDefault();
+      // If on cart.html, smooth scroll to top instead of opening drawer
+      if (window.location.pathname.includes('cart.html')) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       openCart();
     });
   });
@@ -483,6 +526,29 @@ document.addEventListener('DOMContentLoaded', () => {
     exploreTreatsBtn.addEventListener('click', () => {
       closeCart();
       window.location.href = 'menu.html';
+    });
+  }
+
+  // --- MOBILE NAVIGATION DRAWER TOGGLE ---
+  if (mobileToggle && mobileNavDrawer) {
+    mobileToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileToggle.classList.toggle('open');
+      mobileNavDrawer.classList.toggle('open');
+    });
+
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileToggle.classList.remove('open');
+        mobileNavDrawer.classList.remove('open');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!mobileNavDrawer.contains(e.target) && !mobileToggle.contains(e.target)) {
+        mobileToggle.classList.remove('open');
+        mobileNavDrawer.classList.remove('open');
+      }
     });
   }
 
@@ -522,16 +588,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Product Cards: Add to Cart button listener
+  // Product Cards: Add to Cart button listener with tactile feedback
   document.addEventListener('click', (e) => {
     const addBtn = e.target.closest('.btn-add-cart');
     if (addBtn) {
+      e.preventDefault();
       const id = parseInt(addBtn.dataset.id, 10);
       const name = addBtn.dataset.name;
       const price = parseInt(addBtn.dataset.price, 10);
       const img = addBtn.dataset.img;
       const desc = addBtn.dataset.desc || '';
       addToCart({ id, name, price, img, desc });
+
+      // Visual feedback pulse on the button
+      addBtn.style.transform = 'scale(0.85)';
+      setTimeout(() => {
+        addBtn.style.transform = 'scale(1.15)';
+        setTimeout(() => {
+          addBtn.style.transform = '';
+        }, 140);
+      }, 90);
     }
   });
 
@@ -846,12 +922,11 @@ document.addEventListener('DOMContentLoaded', () => {
         `*🎂 New Order Request — Krave by Ari*\n\n` +
         `*Customer Name:* ${name}\n` +
         `*Phone / WhatsApp:* ${phone}\n` +
-        `*Delivery Date:* ${date}${isSameDay ? ' ⚡ [SAME-DAY DELIVERY DISPATCH REQUEST]' : ''}\n` +
+        `*Preferred Delivery Date:* ${date}\n` +
         `*Delivery Address:* ${address}\n\n` +
         `*Order Items:*\n${itemsSummary}\n\n` +
         `*Subtotal:* ${formatNaira(subtotal)}\n` +
         (notes ? `*Custom Notes / Requirements:* ${notes}\n\n` : '\n') +
-        (isSameDay ? `⚡ *URGENT:* Same-day preparation and delivery requested!\n` : '') +
         `Please confirm order availability and dispatch schedule!`
       );
 
@@ -938,7 +1013,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <article class="menu-page-card" data-category="${item.category}">
         <div class="menu-card-img-wrap">
           <img src="${item.img}" alt="${item.name}" class="menu-card-img" loading="lazy" />
-          <span class="badge-same-day-tag">⚡ Same-Day Delivery</span>
         </div>
         <div class="menu-card-content">
           <div class="menu-card-meta">
@@ -952,7 +1026,15 @@ document.addEventListener('DOMContentLoaded', () => {
               <span class="menu-card-price">${formatNaira(item.price)}</span>
             </div>
             <button class="btn-add-cart btn-menu-add" data-id="${item.id}" data-name="${item.name}" data-price="${item.price}" data-img="${item.img}" aria-label="Add ${item.name} to bag">
-              <img src="assets/images/icon_cart_add.svg" alt="" width="18" height="18" />
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 11-1 9"></path>
+                <path d="m19 11-4-7"></path>
+                <path d="M2 11h20"></path>
+                <path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8c.9 0 1.8-.7 2-1.6l1.6-7.4"></path>
+                <path d="m4.5 15.5h15"></path>
+                <path d="m5 11 4-7"></path>
+                <path d="m9 11 1 9"></path>
+              </svg>
               <span>Add to Bag</span>
             </button>
           </div>
