@@ -58,6 +58,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body.modal-open {
+  overflow: hidden !important;
+  position: fixed !important;
+  width: 100% !important;
+  left: 0 !important;
+  right: 0 !important;
+  touch-action: none !important;
+}
+
 .container {
   width: 100%;
   max-width: 1280px;
@@ -534,60 +543,142 @@ body {
 .specialty-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .specialty-card {
   background: var(--bg-white);
-  border-radius: var(--radius-specialty);
-  padding: 1.75rem 1.25rem 2rem 1.25rem;
-  text-align: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  border-radius: 28px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  text-align: left;
 }
 
 .specialty-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 16px 36px rgba(233, 30, 140, 0.14);
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(233, 30, 140, 0.15);
 }
 
-.card-img-box {
-  height: 180px;
+.specialty-img-box {
+  position: relative;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1.25rem;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #f7f7f8;
+  margin-bottom: 0.85rem;
 }
 
 .specialty-img {
-  max-height: 100%;
-  max-width: 100%;
-  object-fit: contain;
-  transition: transform 0.35s ease;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
 }
 
 .specialty-card:hover .specialty-img {
-  transform: scale(1.08);
+  transform: scale(1.06);
 }
 
-.card-title {
-  font-family: var(--font-serif);
+.specialty-badge-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(24, 24, 27, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.specialty-brand-icon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #18181b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.specialty-carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.specialty-carousel-dots .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transition: all 0.25s ease;
+}
+
+.specialty-carousel-dots .dot.active {
+  width: 18px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+.specialty-content {
+  padding: 0.35rem 0.25rem 0.5rem 0.25rem;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.specialty-title-nike {
+  font-family: var(--font-sans);
+  font-size: 1.18rem;
   font-weight: 700;
-  font-size: 1.55rem;
-  color: #000000;
-  margin-bottom: 0.35rem;
-  text-transform: capitalize;
+  color: #111111;
+  line-height: 1.25;
+  margin-bottom: 0.2rem;
 }
 
-.card-subtitle {
-  font-family: var(--font-serif);
-  font-size: 1.05rem;
-  color: #333333;
+.specialty-tagline-nike {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #888888;
+  margin-bottom: 0.45rem;
+  line-height: 1.3;
+}
+
+.specialty-desc-nike {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #666666;
+  line-height: 1.45;
 }
 
 /* ==========================================================================
@@ -964,24 +1055,40 @@ body {
   transform: scale(0.92);
 }
 
+.view-menu-wrapper {
+  margin-top: 2.25rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
 .btn-view-full-menu {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 1.05rem;
-  color: var(--deep-pink);
-  border: 1.6px solid var(--deep-pink);
-  background: transparent;
-  padding: 0.85rem 2.5rem;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 2.75rem;
   border-radius: var(--radius-pill);
-  cursor: pointer;
+  border: 1.5px solid var(--deep-pink);
+  color: var(--deep-pink);
+  background: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
   transition: all 0.25s var(--ease);
+  box-shadow: 0 4px 14px rgba(233, 30, 140, 0.08);
+  cursor: pointer;
 }
 
 .btn-view-full-menu:hover {
   background: var(--deep-pink);
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(233, 30, 140, 0.3);
+  box-shadow: 0 8px 24px rgba(233, 30, 140, 0.25);
 }
 
 /* ==========================================================================
@@ -2041,30 +2148,33 @@ body {
   }
 
   .specialty-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+    gap: 1.5rem;
   }
 
   .specialty-card {
-    padding: 0.85rem 0.6rem 1rem 0.6rem;
+    padding: 14px;
+    border-radius: 26px;
+  }
+
+  .specialty-img-box {
+    aspect-ratio: 1 / 1;
     border-radius: 20px;
-    gap: 0.4rem;
+    margin-bottom: 0.75rem;
   }
 
-  .card-img-box {
-    height: 110px;
-    margin-bottom: 0.35rem;
+  .specialty-title-nike {
+    font-size: 1.18rem;
   }
 
-  .card-title {
-    font-size: 1rem;
-    margin-bottom: 0.15rem;
+  .specialty-tagline-nike {
+    font-size: 0.9rem;
   }
 
-  .card-subtitle {
-    font-size: 0.625rem;
-    line-height: 1.35;
-    color: #555;
+  .specialty-desc-nike {
+    font-size: 0.82rem;
   }
 
   /* About Krave Mobile (Figma Node 122:1978) */
@@ -2250,18 +2360,27 @@ body {
     height: 18px;
   }
 
+  .view-menu-wrapper {
+    margin-top: 1.25rem;
+    margin-bottom: 1.75rem;
+    padding: 0;
+    width: 100%;
+  }
+
   .btn-view-full-menu {
     width: 100%;
-    height: 48px;
-    display: flex;
+    height: 52px;
+    display: flex !important;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-pill);
-    border: 1.13px solid var(--deep-pink);
+    border-radius: 20px;
+    border: 1.5px solid var(--deep-pink);
     color: var(--deep-pink);
-    font-size: 0.875rem;
+    background: #ffffff;
+    font-size: 0.95rem;
     font-weight: 600;
     padding: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
   }
 
   /* Testimonials Mobile (Figma Node 122:2142) */
