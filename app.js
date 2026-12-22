@@ -137,6 +137,16 @@ document.addEventListener('DOMContentLoaded', () => {
         category: 'breakfast'
       },
 
+      // 🍚 RICE & MEALS
+      {
+        id: 32,
+        name: 'Suya Rice with Turkey',
+        price: 10000,
+        desc: 'Smoky suya-spiced rice served with succulent grilled turkey',
+        img: 'assets/images/suya_rice_turkey.jpg',
+        category: 'meals'
+      },
+
       // 🥟 SMALL CHOPS PACKS (Real Photos)
       {
         id: 10,
@@ -230,6 +240,14 @@ document.addEventListener('DOMContentLoaded', () => {
         img: 'assets/images/meat_pie_pastry.jpg',
         category: 'pastries'
       },
+      {
+        id: 33,
+        name: 'Box of 3 Meat Pies',
+        price: 4500,
+        desc: '3 freshly baked flaky golden Nigerian meat pies in a box',
+        img: 'assets/images/meat_pie_pastry.jpg',
+        category: 'pastries'
+      },
 
       // 🥤 MILKSHAKES
       {
@@ -264,6 +282,22 @@ document.addEventListener('DOMContentLoaded', () => {
         img: 'assets/images/milkshakes_luxury.jpg',
         category: 'drinks'
       },
+      {
+        id: 34,
+        name: 'Milkshake — Small Bottle',
+        price: 5000,
+        desc: 'Chilled creamy handcrafted milkshake in a small bottle',
+        img: 'assets/images/milkshake_small_bottle.jpg',
+        category: 'drinks'
+      },
+      {
+        id: 35,
+        name: 'Milkshake — Big Bottle',
+        price: 7000,
+        desc: 'Generous chilled creamy handcrafted milkshake in a big bottle',
+        img: 'assets/images/milkshake_big_bottle.jpg',
+        category: 'drinks'
+      },
 
       // 🍹 FRESH JUICES
       {
@@ -288,6 +322,14 @@ document.addEventListener('DOMContentLoaded', () => {
         price: 3000,
         desc: 'Smooth and nutritious chilled natural banana juice',
         img: 'assets/images/fresh_juices_bottles.jpg',
+        category: 'drinks'
+      },
+      {
+        id: 36,
+        name: 'Juice',
+        price: 2000,
+        desc: 'Chilled refreshing fruit juice bottle',
+        img: 'assets/images/fresh_juice_branded.jpg',
         category: 'drinks'
       },
 
@@ -322,6 +364,14 @@ document.addEventListener('DOMContentLoaded', () => {
         price: 6800,
         desc: 'Generous midi banana loaf paired with any fresh pressed juice of your choice',
         img: 'assets/images/banana_bread_loaf.jpg',
+        category: 'combos'
+      },
+      {
+        id: 37,
+        name: 'Combo: Meat Pie & Juice',
+        price: 4000,
+        desc: '1 flaky golden meat pie paired with a chilled bottle of juice',
+        img: 'assets/images/combo_meatpie_juice.jpg',
         category: 'combos'
       }
     ]
